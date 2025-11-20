@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBIT Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">VBIT Admin Portal</div>
+        <div class="user-profile">Admin: Vamshi Badugu</div>
+    </nav>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>Student Records Management</h1>
+            <button id="addStudentBtn" class="btn-primary">+ Register New Student</button>
+        </header>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalCount">0</p>
+            </div>
+            <div class="card">
+                <h3>Active Depts</h3>
+                <p>CSE, ECE, IT</p>
+            </div>
+            <div class="card">
+                <h3>System Status</h3>
+                <p class="status-ok">Online (Frontend View)</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>GPA</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register Student</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="rollNo" placeholder="e.g. 21BD1A0501" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g. Rahul Kumar" required>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="dept">
+                        <option value="CSE">Computer Science (CSE)</option>
+                        <option value="ECE">Electronics (ECE)</option>
+                        <option value="IT">Info Tech (IT)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current GPA</label>
+                    <input type="number" id="gpa" step="0.01" min="0" max="10" required>
+                </div>
+                <button type="submit" class="btn-submit">Save Record</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
