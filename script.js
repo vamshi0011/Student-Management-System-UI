@@ -12,25 +12,28 @@ const closeBtn = document.querySelector(".close");
 const form = document.getElementById("studentForm");
 const totalCount = document.getElementById("totalCount");
 
-// --- Render Function ---
+// IDs stay unique when rows are removed during this session.
+let nextId = Math.max(100, ...students.map(student => student.id)) + 1;
+
 function renderTable() {
-    tableBody.innerHTML = "";
+    tableBody.replaceChildren();
     students.forEach((student, index) => {
-        const row = `
-            <tr>
-                <td>${student.id}</td>
-                <td><strong>${student.roll}</strong></td>
-                <td>${student.name}</td>
-                <td>${student.dept}</td>
-                <td>${student.gpa}</td>
-                <td>
-                    <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
-                </td>
-            </tr>
-        `;
-        tableBody.innerHTML += row;
+        const row = tableBody.insertRow();
+        row.insertCell().textContent = student.id;
+        const roll = document.createElement("strong");
+        roll.textContent = student.roll;
+        row.insertCell().append(roll);
+        for (const value of [student.name, student.dept, student.gpa]) {
+            row.insertCell().textContent = value;
+        }
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Delete";
+        remove.setAttribute("aria-label", "Delete record " + student.id);
+        remove.addEventListener("click", () => deleteStudent(index));
+        row.insertCell().append(remove);
     });
-    totalCount.innerText = students.length;
+    totalCount.textContent = students.length;
 }
 
 // --- Add Student Logic ---
@@ -38,7 +41,7 @@ form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const newStudent = {
-        id: 100 + students.length + 1,
+        id: nextId++,
         roll: document.getElementById("rollNo").value,
         name: document.getElementById("fullName").value,
         dept: document.getElementById("dept").value,
@@ -58,7 +61,7 @@ closeBtn.onclick = () => modal.style.display = "none";
 window.onclick = (e) => { if(e.target == modal) modal.style.display = "none"; }
 
 // --- Delete Logic ---
-window.deleteStudent = (index) => {
+function deleteStudent(index) {
     if(confirm("Are you sure you want to remove this record?")) {
         students.splice(index, 1);
         renderTable();
